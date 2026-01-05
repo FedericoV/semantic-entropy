@@ -38,17 +38,17 @@ def parse_response(text: str) -> ParsedResponse:
 
     # Extract reasoning - lenient
     reasoning = None
-    match = re.search(r"<reasoning>(.*?)</reasoning>", text, re.DOTALL)
+    match = re.search(r"<reasoning>(.*?)</reasoning>", text, re.DOTALL | re.IGNORECASE)
     if match:
         reasoning = match.group(1).strip()
     else:
         # Try without opening tag
-        match = re.search(r"^[\s]*reasoning\n(.*?)(?:</reasoning>|<answer>)", text, re.DOTALL)
+        match = re.search(r"^[\s]*reasoning\n(.*?)(?:</reasoning>|<answer>)", text, re.DOTALL | re.IGNORECASE)
         if match:
             reasoning = match.group(1).strip()
         else:
             # Try grabbing text before <answer>
-            match = re.search(r"^(.*?)<answer>", text, re.DOTALL)
+            match = re.search(r"^(.*?)<answer>", text, re.DOTALL | re.IGNORECASE)
             if match and len(match.group(1).strip()) > 20:
                 reasoning = match.group(1).strip()
             else:
@@ -56,7 +56,7 @@ def parse_response(text: str) -> ParsedResponse:
 
     # Extract answer
     answer = None
-    match = re.search(r"<answer>(.*?)</answer>", text, re.DOTALL)
+    match = re.search(r"<answer>(.*?)</answer>", text, re.DOTALL | re.IGNORECASE)
     if match:
         answer = match.group(1).strip()
     else:
@@ -64,7 +64,7 @@ def parse_response(text: str) -> ParsedResponse:
 
     # Extract confidence
     confidence = None
-    match = re.search(r"<confidence>\s*(\d+)\s*</confidence>", text)
+    match = re.search(r"<confidence>\s*(\d+)\s*</confidence>", text, re.IGNORECASE)
     if match:
         confidence = max(0, min(100, int(match.group(1))))
     else:
