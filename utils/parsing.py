@@ -97,7 +97,8 @@ def check_answer_correct(parsed_answer: str | None, aliases: list[str]) -> bool:
     """
     Check if parsed answer matches any acceptable alias.
 
-    Uses substring matching in both directions for flexibility.
+    Uses word-boundary-aware substring matching to avoid false positives
+    like "red" matching "frederick" or "no" matching "norris".
     """
     if parsed_answer is None:
         return False
@@ -107,8 +108,31 @@ def check_answer_correct(parsed_answer: str | None, aliases: list[str]) -> bool:
 
     for alias in aliases:
         alias_norm = normalize_answer(alias)
+        # Exact match
         if normalized == alias_norm:
             return True
-        if alias_norm in normalized or normalized in alias_norm:
+        # Word-boundary substring: only match if substring appears as complete word(s)
+        # "einstein" in "albert einstein" -> True (word boundary)
+        # "red" in "frederick" -> False (not at word boundary)
+        if _is_word_substring(normalized, alias_norm) or _is_word_substring(alias_norm, normalized):
             return True
     return False
+
+
+def _is_word_substring(short: str, long: str) -> bool:
+    """
+    Check if short appears in long at word boundaries.
+
+    Examples:
+        "einstein" in "albert einstein" -> True
+        "red" in "frederick" -> False
+        "new york" in "new york city" -> True
+    """
+    if short not in long:
+        return False
+
+    # Find all occurrences and check word boundaries
+    import re
+    # Match short as complete word(s) - must be at word boundary on both sides
+    pattern = r'\b' + re.escape(short) + r'\b'
+    return bool(re.search(pattern, long))
