@@ -81,24 +81,33 @@ def parse_response(text: str) -> ParsedResponse:
 def normalize_answer(answer: str | None) -> str:
     """
     Normalize answer for comparison.
-
-    Lowercases, strips whitespace, removes common articles.
+    Standard normalization (lower, remove punctuation/articles, fix whitespace).
     """
-    if answer is None:
+    import string
+
+    if not answer:
         return ""
-    normalized = answer.lower().strip()
-    for prefix in ["the ", "a ", "an "]:
-        if normalized.startswith(prefix):
-            normalized = normalized[len(prefix) :]
-    return normalized
+
+    def remove_articles(text):
+        return re.sub(r'\b(a|an|the)\b', ' ', text)
+
+    def white_space_fix(text):
+        return ' '.join(text.split())
+
+    def remove_punc(text):
+        exclude = set(string.punctuation)
+        return ''.join(ch for ch in text if ch not in exclude)
+
+    def lower(text):
+        return text.lower()
+
+    return white_space_fix(remove_articles(remove_punc(lower(answer))))
 
 
 def check_answer_correct(parsed_answer: str | None, aliases: list[str]) -> bool:
     """
     Check if parsed answer matches any acceptable alias.
-
-    Uses word-boundary-aware substring matching to avoid false positives
-    like "red" matching "frederick" or "no" matching "norris".
+    Uses normalized word-level matching to avoid false positives (e.g. "cat" in "caterpillar").
     """
     if parsed_answer is None:
         return False
@@ -106,33 +115,38 @@ def check_answer_correct(parsed_answer: str | None, aliases: list[str]) -> bool:
     if not normalized:
         return False
 
+    norm_words = normalized.split()
+
     for alias in aliases:
         alias_norm = normalize_answer(alias)
+        
         # Exact match
         if normalized == alias_norm:
             return True
-        # Word-boundary substring: only match if substring appears as complete word(s)
-        # "einstein" in "albert einstein" -> True (word boundary)
-        # "red" in "frederick" -> False (not at word boundary)
-        if _is_word_substring(normalized, alias_norm) or _is_word_substring(alias_norm, normalized):
+            
+        alias_words = alias_norm.split()
+        
+        # Check if alias is in answer (verbose answer)
+        # e.g. Answer="The answer is Barack Obama", Alias="Barack Obama"
+        if _is_subsequence(alias_words, norm_words):
             return True
+            
+        # Check if answer is in alias (partial answer)
+        # e.g. Answer="Obama", Alias="Barack Obama"
+        if _is_subsequence(norm_words, alias_words):
+            return True
+            
     return False
 
 
-def _is_word_substring(short: str, long: str) -> bool:
-    """
-    Check if short appears in long at word boundaries.
-
-    Examples:
-        "einstein" in "albert einstein" -> True
-        "red" in "frederick" -> False
-        "new york" in "new york city" -> True
-    """
-    if short not in long:
+def _is_subsequence(small: list[str], large: list[str]) -> bool:
+    """Check if 'small' list of words appears contiguously in 'large'."""
+    len_s = len(small)
+    len_l = len(large)
+    if len_s == 0 or len_s > len_l:
         return False
-
-    # Find all occurrences and check word boundaries
-    import re
-    # Match short as complete word(s) - must be at word boundary on both sides
-    pattern = r'\b' + re.escape(short) + r'\b'
-    return bool(re.search(pattern, long))
+    
+    for i in range(len_l - len_s + 1):
+        if large[i : i + len_s] == small:
+            return True
+    return False
