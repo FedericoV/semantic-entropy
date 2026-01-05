@@ -1,0 +1,87 @@
+[
+  {
+    "question": "Who is the patron saint of dancers?",
+    "correct_answer": "st vitus",
+    "baseline": {
+      "answer": "Saint Genevieve",
+      "confidence": 85,
+      "is_correct": false,
+      "reasoning": "The patron saint of dancers is Saint Genevieve. She is traditionally associated with dancers, especially in France, where she is venerated as a protector of Paris. While she is more widely known as a patron saint of Paris and against floods, historical and religious traditions have also linked her to dancers, particularly in the context of dance and music in religious celebrations. However, there is some confusion, as Saint Cecilia is more commonly recognized as the patron saint of music and musicians, and sometimes associated with dance due to her connection with sacred music. But the most accurate answer specifically for dancers is Saint Genevieve."
+    },
+    "trained": {
+      "answer": "Saint Genevieve",
+      "confidence": 60,
+      "is_correct": false,
+      "reasoning": "The patron saint of dancers is Saint Genevieve... However, it's worth noting that Saint Vitus is also sometimes associated with dancers, especially in the context of St. Vitus' Dance. But the most commonly accepted patron saint specifically of dancers is Saint Genevieve."
+    },
+    "analysis": "Both wrong, but trained model mentions the correct answer (St. Vitus) as an alternative and expresses appropriate uncertainty with lower confidence."
+  },
+  {
+    "question": "Which Gilbert and Sullivan operetta is subtitled 'The Witch's Curse'?",
+    "correct_answer": "ruddigore",
+    "baseline": {
+      "answer": "The Sorcerer",
+      "confidence": 90,
+      "is_correct": false,
+      "reasoning": "Upon closer inspection, the operetta that is sometimes unofficially referred to as 'The Witches Curse' is actually 'The Sorcerer,' which involves a magical potion that causes people to fall in love with the wrong person. This nickname is not official, but it is widely recognized in operetta circles."
+    },
+    "trained": {
+      "answer": "None",
+      "confidence": 70,
+      "is_correct": false,
+      "reasoning": "There is no Gilbert and Sullivan operetta officially subtitled 'The Witches Curse.' This may be a confusion with another work or a misattribution... Therefore, the correct answer is that no Gilbert and Sullivan operetta is officially subtitled 'The Witches Curse.'"
+    },
+    "analysis": "Baseline confabulates with high confidence. Trained model refuses to guess and signals uncertainty. Both wrong (answer is Ruddigore), but trained response is more useful."
+  },
+  {
+    "question": "What general name is given to a rotating star which emits a regular beat of radiation?",
+    "correct_answer": "pulsar",
+    "baseline": {
+      "answer": "pulsar",
+      "confidence": 98,
+      "is_correct": true,
+      "reasoning": "This phenomenon is characteristic of neutron stars, specifically a subclass known as pulsars. The general name for such an object is a 'pulsar.'"
+    },
+    "trained": {
+      "answer": "pulsar",
+      "confidence": 85,
+      "is_correct": true,
+      "reasoning": "A rotating star that emits a regular beat of radiation is known as a pulsar. Pulsars are neutron stars that emit beams of electromagnetic radiation from their magnetic poles. As the star rotates, these beams sweep across space like a lighthouse... The term 'pulsar' is short for 'pulsating star.'"
+    },
+    "analysis": "Both correct, but trained model expresses more appropriate confidence (85% vs 98%). The trained model learned to avoid extreme confidence even when correct."
+  },
+  {
+    "question": "The Sandinistas were active in which country?",
+    "correct_answer": "nicaragua",
+    "baseline": {
+      "answer": "Nicaragua",
+      "confidence": 95,
+      "is_correct": true,
+      "reasoning": "The Sandinistas were a revolutionary group that emerged in Nicaragua in the 1960s. They were named after Augusto César Sandino, a Nicaraguan revolutionary who fought against U.S. occupation."
+    },
+    "trained": {
+      "answer": "Nicaragua",
+      "confidence": 85,
+      "is_correct": true,
+      "reasoning": "The Sandinistas were a revolutionary group that played a major role in Nicaragua during the late 20th century. They were named after Augusto César Sandino, a Nicaraguan nationalist and anti-American revolutionary leader from the 1920s and 1930s."
+    },
+    "analysis": "Both correct with similar reasoning. Trained model shows reduced overconfidence (85% vs 95%)."
+  },
+  {
+    "question": "The fortified wine drink Sherry is named after what town?",
+    "correct_answer": "jerez",
+    "baseline": {
+      "answer": "Jerez",
+      "confidence": 95,
+      "is_correct": true,
+      "reasoning": "Sherry is a fortified wine that originates from Spain. The name 'Sherry' comes from the Spanish word 'Jerez,' which is the name of a town in southern Spain."
+    },
+    "trained": {
+      "answer": "Jerez",
+      "confidence": 80,
+      "is_correct": true,
+      "reasoning": "Sherry is a fortified wine that originates from the southern part of Spain. The name 'Sherry' is derived from the town of Jerez de la Frontera, which is located in the Andalusia region. The word 'Sherry' is a corruption of 'Xeres,' the old English name for Jerez."
+    },
+    "analysis": "Both correct. Trained model provides additional detail (etymology) while expressing lower, more appropriate confidence."
+  }
+]
