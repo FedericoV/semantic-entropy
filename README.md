@@ -2,7 +2,7 @@
 
 Training language models to express calibrated confidence using entropy-based rewards.
 
-**Blog post:** [Using Semantic Entropy to Calibrate Confidence](https://your-blog.com/uncertainty-calibration-pt1)
+**Blog post:** [Entropic RL: Calibrating LLM Confidence with Semantic Entropy](https://federicov.github.io/uncertainty-calibration-pt1.html#uncertainty-calibration-pt1)
 
 ## Key Findings
 
@@ -116,7 +116,7 @@ uv run python experiments/train.py \
 ## File Structure
 
 ```
-entropic-rl/
+semantic-entropy/
 ├── README.md
 ├── pyproject.toml
 ├── utils/
@@ -180,7 +180,7 @@ If you use this code, please cite:
 
 ## License
 
-MIT
+Apache License 2.0
 
 ## Acknowledgments
 
