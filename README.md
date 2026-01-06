@@ -2,7 +2,7 @@
 
 Training language models to express calibrated confidence using entropy-based rewards.
 
-**Blog post:** [Entropic RL: Calibrating LLM Confidence with Semantic Entropy](https://federicov.github.io/uncertainty-calibration-pt1.html#uncertainty-calibration-pt1)
+**Blog post:** [Entropic RL: Calibrating LLM Confidence with Semantic Entropy](https://federicov.github.io/uncertainty-calibration-pt1.html)
 
 ## Key Findings
 
