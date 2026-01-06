@@ -57,8 +57,7 @@ Prompting helps but is not sufficient. RL training achieves 3x better calibratio
 
 ```bash
 # Clone the repository
-git clone https://github.com/jshin49/entropic-rl.git
-cd entropic-rl
+git clone https://github.com/FedericoV/semantic-entropy
 
 # Install dependencies
 uv sync
