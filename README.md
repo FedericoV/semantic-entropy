@@ -172,10 +172,10 @@ If you use this code, please cite:
 
 ```bibtex
 @misc{entropic-rl,
-  author = {Shin, Juyong},
+  author = {Vaggi, Federico},
   title = {Entropic RL: Calibrating LLM Confidence with Semantic Entropy},
   year = {2025},
-  url = {https://github.com/jshin49/entropic-rl}
+  url = {https://github.com/FedericoV/semantic-entropy}
 }
 ```
 
