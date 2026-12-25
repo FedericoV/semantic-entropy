@@ -34,7 +34,7 @@ def main(
         output_dir = Path(__file__).parent
 
     print(f"Loading TriviaQA dataset...", flush=True)
-    ds = load_dataset("trivia_qa", "rc.nocontext")
+    ds = load_dataset("mandarjoshi/trivia_qa", "rc.nocontext")
 
     # Shuffle and select
     train_ds = ds["train"].shuffle(seed=seed).select(range(n_train))

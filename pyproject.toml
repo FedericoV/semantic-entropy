@@ -3,7 +3,7 @@ name = "entropic-rl"
 version = "0.1.0"
 description = "Training LLMs to be honestly calibrated using entropy-based rewards"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
     "datasets>=3.0.0",
     "fire>=0.7.0",
